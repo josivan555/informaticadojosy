@@ -42,6 +42,18 @@ export const Route = createFileRoute("/courses/$courseId")({
         { property: "og:description", content: course?.description },
         { property: "og:type", content: "website" },
         { name: "twitter:card", content: "summary_large_image" },
+        ...(course?.image_url
+          ? [
+              {
+                property: "og:image",
+                content: `https://informaticadojosy.com.br/api/public/cover/course/${encodeURIComponent(course.id)}`,
+              },
+              {
+                name: "twitter:image",
+                content: `https://informaticadojosy.com.br/api/public/cover/course/${encodeURIComponent(course.id)}`,
+              },
+            ]
+          : []),
       ],
     };
   },

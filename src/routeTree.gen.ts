@@ -27,6 +27,7 @@ import { Route as CoursesCourseIdRouteImport } from './routes/courses/$courseId'
 import { Route as SoftwaresIndexRouteImport } from './routes/softwares.index'
 import { Route as SoftwaresSoftwareIdRouteImport } from './routes/softwares.$softwareId'
 import { Route as ApiPublicMercadopagoWebhookRouteImport } from './routes/api/public/mercadopago-webhook'
+import { Route as ApiPublicCoverKindIdRouteImport } from './routes/api/public/cover.$kind.$id'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -119,6 +120,11 @@ const ApiPublicMercadopagoWebhookRoute =
     path: '/api/public/mercadopago-webhook',
     getParentRoute: () => rootRouteImport,
   } as any)
+const ApiPublicCoverKindIdRoute = ApiPublicCoverKindIdRouteImport.update({
+  id: '/api/public/cover/$kind/$id',
+  path: '/api/public/cover/$kind/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -139,6 +145,7 @@ export interface FileRoutesByFullPath {
   '/courses/': typeof CoursesIndexRoute
   '/softwares/': typeof SoftwaresIndexRoute
   '/api/public/mercadopago-webhook': typeof ApiPublicMercadopagoWebhookRoute
+  '/api/public/cover/$kind/$id': typeof ApiPublicCoverKindIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -157,6 +164,7 @@ export interface FileRoutesByTo {
   '/courses': typeof CoursesIndexRoute
   '/softwares': typeof SoftwaresIndexRoute
   '/api/public/mercadopago-webhook': typeof ApiPublicMercadopagoWebhookRoute
+  '/api/public/cover/$kind/$id': typeof ApiPublicCoverKindIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -178,6 +186,7 @@ export interface FileRoutesById {
   '/courses/': typeof CoursesIndexRoute
   '/softwares/': typeof SoftwaresIndexRoute
   '/api/public/mercadopago-webhook': typeof ApiPublicMercadopagoWebhookRoute
+  '/api/public/cover/$kind/$id': typeof ApiPublicCoverKindIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -200,6 +209,7 @@ export interface FileRouteTypes {
     | '/courses/'
     | '/softwares/'
     | '/api/public/mercadopago-webhook'
+    | '/api/public/cover/$kind/$id'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -218,6 +228,7 @@ export interface FileRouteTypes {
     | '/courses'
     | '/softwares'
     | '/api/public/mercadopago-webhook'
+    | '/api/public/cover/$kind/$id'
   id:
     | '__root__'
     | '/'
@@ -238,6 +249,7 @@ export interface FileRouteTypes {
     | '/courses/'
     | '/softwares/'
     | '/api/public/mercadopago-webhook'
+    | '/api/public/cover/$kind/$id'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -249,6 +261,7 @@ export interface RootRouteChildren {
   CoursesCourseIdRoute: typeof CoursesCourseIdRoute
   CoursesIndexRoute: typeof CoursesIndexRoute
   ApiPublicMercadopagoWebhookRoute: typeof ApiPublicMercadopagoWebhookRoute
+  ApiPublicCoverKindIdRoute: typeof ApiPublicCoverKindIdRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -379,6 +392,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicMercadopagoWebhookRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/cover/$kind/$id': {
+      id: '/api/public/cover/$kind/$id'
+      path: '/api/public/cover/$kind/$id'
+      fullPath: '/api/public/cover/$kind/$id'
+      preLoaderRoute: typeof ApiPublicCoverKindIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -437,6 +457,7 @@ const rootRouteChildren: RootRouteChildren = {
   CoursesCourseIdRoute: CoursesCourseIdRoute,
   CoursesIndexRoute: CoursesIndexRoute,
   ApiPublicMercadopagoWebhookRoute: ApiPublicMercadopagoWebhookRoute,
+  ApiPublicCoverKindIdRoute: ApiPublicCoverKindIdRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
