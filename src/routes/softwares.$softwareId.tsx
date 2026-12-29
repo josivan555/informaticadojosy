@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { useServerFn } from "@tanstack/react-start";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
-import { Download, Laptop, ChevronLeft, ShieldCheck, Zap, Star, ChevronRight, Loader2 } from "lucide-react";
+import { Download, Laptop, ChevronLeft, ShieldCheck, Zap, Star, ChevronRight, Loader2, Share2, Copy } from "lucide-react";
 import { toast } from "sonner";
 import { getFreeSoftwareDownloadUrl, getPurchasedDownloadUrl } from "@/lib/downloads.functions";
 import { createSoftwareCheckout, getSoftwarePurchaseStatus } from "@/lib/mercadopago.functions";
@@ -122,6 +122,18 @@ function SoftwareDetails() {
 
   const isFree = !sw.price || sw.price <= 0;
   const otherSoftwares = (allSoftwares || []).filter((s) => s.id !== sw.id).slice(0, 8);
+  const shareUrl = `https://informaticadojosy.com.br/softwares/${encodeURIComponent(sw.id)}`;
+  const whatsappUrl = `https://wa.me/?text=${encodeURIComponent(`Confira ${sw.name} na Informática do Josy:\n${shareUrl}`)}`;
+
+  const handleCopyLink = async () => {
+    try {
+      await navigator.clipboard.writeText(shareUrl);
+      toast.success("Link copiado! Cole no WhatsApp ou no seu botão de compra.");
+    } catch {
+      toast.error("Não foi possível copiar automaticamente. Copie o endereço abaixo.");
+      window.prompt("Copie o link da página do programa:", shareUrl);
+    }
+  };
 
   const handleDownload = async () => {
     if (!sw.has_download) {
@@ -241,6 +253,18 @@ function SoftwareDetails() {
                 </a>
               </Button>
             )}
+          </div>
+          <div className="mt-4 flex flex-wrap items-center gap-2">
+            <Button variant="outline" asChild>
+              <a href={whatsappUrl} target="_blank" rel="noopener noreferrer">
+                <Share2 className="mr-2 h-4 w-4" />
+                Compartilhar no WhatsApp
+              </a>
+            </Button>
+            <Button variant="ghost" onClick={handleCopyLink}>
+              <Copy className="mr-2 h-4 w-4" />
+              Copiar link
+            </Button>
           </div>
         </div>
       </section>
