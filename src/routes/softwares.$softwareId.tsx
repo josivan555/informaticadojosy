@@ -48,7 +48,7 @@ export const Route = createFileRoute("/softwares/$softwareId")({
     const description = sw.description?.substring(0, 160) || `Baixe o software ${sw.name} na Informática do Josy.`;
     // Endereço fixo da capa, para a miniatura aparecer ao compartilhar o link.
     const image = sw.image_url
-      ? `https://informaticadojosy.com.br/api/public/cover/software/${encodeURIComponent(sw.id)}`
+      ? `https://informaticadojosy.com.br/api/public/cover/software/${encodeURIComponent(sw.id)}?v=2`
       : null;
     return {
       meta: [

@@ -32,7 +32,13 @@ export const Route = createFileRoute("/api/public/cover/$kind/$id")({
           return /^https:\/\//.test(imageUrl) ? Response.redirect(imageUrl, 302) : notFound();
         }
 
-        const { data: file, error } = await supabaseAdmin.storage.from(ref.bucket).download(ref.path);
+        // O WhatsApp ignora miniaturas pesadas (acima de ~300 KB), então a capa
+        // é entregue reduzida; se a redução falhar, vai a imagem original.
+        const bucket = supabaseAdmin.storage.from(ref.bucket);
+        const small = await bucket.download(ref.path, {
+          transform: { width: 600, height: 600, resize: "contain", quality: 70 },
+        });
+        const { data: file, error } = small.data ? small : await bucket.download(ref.path);
         if (error || !file) return notFound();
 
         return new Response(file, {

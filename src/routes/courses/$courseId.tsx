@@ -46,11 +46,11 @@ export const Route = createFileRoute("/courses/$courseId")({
           ? [
               {
                 property: "og:image",
-                content: `https://informaticadojosy.com.br/api/public/cover/course/${encodeURIComponent(course.id)}`,
+                content: `https://informaticadojosy.com.br/api/public/cover/course/${encodeURIComponent(course.id)}?v=2`,
               },
               {
                 name: "twitter:image",
-                content: `https://informaticadojosy.com.br/api/public/cover/course/${encodeURIComponent(course.id)}`,
+                content: `https://informaticadojosy.com.br/api/public/cover/course/${encodeURIComponent(course.id)}?v=2`,
               },
             ]
           : []),
