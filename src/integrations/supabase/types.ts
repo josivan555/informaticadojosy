@@ -26,6 +26,7 @@ export type Database = {
           updated_at: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           course_id?: string | null
           created_at?: string | null
@@ -76,6 +77,7 @@ export type Database = {
           phone: string | null
           subject: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -119,13 +121,14 @@ export type Database = {
           updated_at: string | null
           video_url: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           description?: string | null
           external_download_url?: string | null
           file_url?: string | null
-          has_download?: boolean | null
-          has_purchase_link?: boolean | null
+          has_download?: never
+          has_purchase_link?: never
           id?: string
           image_url?: string | null
           level?: string | null
@@ -144,8 +147,8 @@ export type Database = {
           description?: string | null
           external_download_url?: string | null
           file_url?: string | null
-          has_download?: boolean | null
-          has_purchase_link?: boolean | null
+          has_download?: never
+          has_purchase_link?: never
           id?: string
           image_url?: string | null
           level?: string | null
@@ -168,6 +171,7 @@ export type Database = {
           software_id: string
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           downloaded_at?: string | null
           id?: string
@@ -196,6 +200,7 @@ export type Database = {
           path: string
           visited_at: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           path?: string
@@ -217,6 +222,7 @@ export type Database = {
           slug: string
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           description?: string | null
@@ -261,6 +267,7 @@ export type Database = {
           video_url: string | null
           video_urls: string[]
         }
+        ComputedFields: never
         Insert: {
           category?: string | null
           category_id?: string | null
@@ -269,8 +276,8 @@ export type Database = {
           downloads?: number | null
           external_download_url?: string | null
           file_url?: string | null
-          has_download?: boolean | null
-          has_purchase_link?: boolean | null
+          has_download?: never
+          has_purchase_link?: never
           id?: string
           image_url?: string | null
           license_url?: string | null
@@ -294,8 +301,8 @@ export type Database = {
           downloads?: number | null
           external_download_url?: string | null
           file_url?: string | null
-          has_download?: boolean | null
-          has_purchase_link?: boolean | null
+          has_download?: never
+          has_purchase_link?: never
           id?: string
           image_url?: string | null
           license_url?: string | null
@@ -327,6 +334,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           role?: Database["public"]["Enums"]["app_role"]
